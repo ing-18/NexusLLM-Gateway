@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  redis-stack:
+    image: redis/redis-stack-server:7.4.0-v0
+    container_name: nexus-redis
+    ports:
+      - "6379:6379"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus-llm-gateway
+    ports:
+      - "8080:8080"
+    command: ["-addr=:8080", "-rpm=600", "-tpm=200000", "-sim-threshold=0.86"]
+    depends_on:
+      - redis-stack
